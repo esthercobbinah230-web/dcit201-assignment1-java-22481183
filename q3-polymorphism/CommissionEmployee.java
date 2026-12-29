@@ -1,4 +1,6 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 3
+// Esther Ewurama Cobbinah 
+// Student ID: 22481183 
+// Question 3
 public class CommissionEmployee extends Employee {
     private final double salesTotal;
     private final double commissionRate;
