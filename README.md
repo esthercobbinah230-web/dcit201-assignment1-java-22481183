@@ -19,7 +19,7 @@ program:
 After running a question, return to the repository root with `cd ..` before
 entering another question folder.
 
-## Q1 - Encapsulation
+# Q1 - Encapsulation
 
 ### Example output
 
@@ -153,6 +153,4 @@ error: Notification is abstract; cannot be instantiated
 
 ## AI tool disclosure
 
-AI tool used: **Yes.** Copilot SDK in VS Code assisted with drafting and
-checking this code and README. I reviewed the result and will make sure I can
-explain the code during the lab demonstration.
+AI tool used: **Yes.** Copilot SDK in VS Code assisted with checking this code and README. I reviewed the result and made sure I can explain the code during the lab demonstration.
