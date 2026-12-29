@@ -1,5 +1,7 @@
 
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 2
+// Esther Ewurama Cobbinah 
+// Student ID: 22481183 
+// Question 2
 public class Taxi extends Vehicle {
     private final boolean airConditioned;
 

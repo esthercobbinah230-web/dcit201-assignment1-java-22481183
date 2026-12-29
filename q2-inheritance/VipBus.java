@@ -1,5 +1,7 @@
 
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 2
+// Esther Ewurama Cobbinah 
+// Student ID: 22481183 
+// Question 2
 public class VipBus extends IntercityBus {
     private final boolean hasWifi;
 

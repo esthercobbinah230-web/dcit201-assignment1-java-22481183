@@ -1,4 +1,6 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 2
+// Esther Ewurama Cobbinah |
+// Student ID: 22481183 
+// Question 2
 import java.util.Locale;
 
 public class VehicleTest {

@@ -1,4 +1,6 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 2
+// Esther Ewurama Cobbinah 
+// Student ID: 22481183 
+// Question 2
 public class Trotro extends Vehicle {
     private final String route;
 
@@ -12,7 +14,9 @@ public class Trotro extends Vehicle {
 
     @Override
     public double calculateFare(double km) {
-        validateDistance(km);
+        if (km < 0) {
+            throw new IllegalArgumentException("Distance cannot be negative.");
+        }
         return baseFare + 0.80 * km;
     }
 
