@@ -1,34 +1,36 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 1
-import java.util.Locale;
+// Name: Esther Ewurama Cobbinah
+// Student ID: 22481183
+// Question 1
 
 public class MoMoWallet {
-    public static final double DAILY_LIMIT = 5000.0;
-
     private String ownerName;
     private final String phoneNumber;
     private String pin;
     private double balance;
     private double withdrawnToday;
     private int transactionCount;
+    public static final double DAILY_LIMIT = 5000.0;
 
     public MoMoWallet(String ownerName, String phoneNumber, String pin) {
+        // 0 followed by exactly 9 more digits
         if (phoneNumber == null || !phoneNumber.matches("0[0-9]{9}")) {
-            throw new IllegalArgumentException("Phone number must be 10 digits and start with 0.");
+            throw new IllegalArgumentException("Phone number must be 10 digits starting with 0");
         }
         if (!isValidPin(pin)) {
-            throw new IllegalArgumentException("PIN must contain exactly 4 digits.");
+            throw new IllegalArgumentException("PIN must be exactly 4 digits");
         }
-
         this.ownerName = ownerName;
         this.phoneNumber = phoneNumber;
         this.pin = pin;
-        this.balance = 0.0;
-        this.withdrawnToday = 0.0;
-        this.transactionCount = 0;
+        this.balance = 0;
+    }
+
+    private static boolean isValidPin(String pin) {
+        return pin != null && pin.matches("[0-9]{4}");
     }
 
     public boolean deposit(double amount) {
-        if (!isValidAmount(amount)) {
+        if (amount <= 0) {
             return false;
         }
         balance += amount;
@@ -36,9 +38,9 @@ public class MoMoWallet {
         return true;
     }
 
-    public boolean withdraw(double amount, String enteredPin) {
-        if (!pin.equals(enteredPin) || !isValidAmount(amount)
-                || amount > balance || withdrawnToday + amount > DAILY_LIMIT) {
+    public boolean withdraw(double amount, String pin) {
+        if (!this.pin.equals(pin) || amount <= 0 || amount > balance
+                || withdrawnToday + amount > DAILY_LIMIT) {
             return false;
         }
         balance -= amount;
@@ -47,24 +49,15 @@ public class MoMoWallet {
         return true;
     }
 
-    public boolean transfer(MoMoWallet to, double amount, String enteredPin) {
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
         if (to == null || to == this) {
             return false;
         }
-
-        double previousWithdrawnToday = withdrawnToday;
-        int previousTransactionCount = transactionCount;
-        if (!withdraw(amount, enteredPin)) {
+        if (!withdraw(amount, pin)) {
             return false;
         }
-        if (to.deposit(amount)) {
-            return true;
-        }
-
-        balance += amount;
-        withdrawnToday = previousWithdrawnToday;
-        transactionCount = previousTransactionCount;
-        return false;
+        to.deposit(amount);
+        return true;
     }
 
     public boolean changePin(String oldPin, String newPin) {
@@ -92,20 +85,12 @@ public class MoMoWallet {
     }
 
     public String getMaskedPhone() {
+        // first 3 digits, four stars, last 3 digits
         return phoneNumber.substring(0, 3) + "****" + phoneNumber.substring(7);
-    }
-
-    private static boolean isValidPin(String value) {
-        return value != null && value.matches("[0-9]{4}");
-    }
-
-    private static boolean isValidAmount(double amount) {
-        return amount > 0.0 && !Double.isNaN(amount) && !Double.isInfinite(amount);
     }
 
     @Override
     public String toString() {
-        return String.format(Locale.US, "%s (%s): GHS %.2f",
-                ownerName, getMaskedPhone(), balance);
+        return ownerName + " (" + getMaskedPhone() + "): GHS " + String.format("%.2f", balance);
     }
 }

@@ -1,4 +1,7 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 1
+// Name: Esther Ewurama Cobbinah
+// Student ID: 22481183
+// Question 1
+
 public class WalletTest {
     public static void main(String[] args) {
         MoMoWallet ama = new MoMoWallet("Ama Mensah", "0241234567", "1234");
@@ -26,7 +29,8 @@ public class WalletTest {
 
     private static boolean catchesInvalidPin() {
         try {
-            new MoMoWallet("Invalid", "0241234567", "12");
+            MoMoWallet invalidWallet = new MoMoWallet("Invalid", "0241234567", "12");
+            System.out.println(invalidWallet);
             return false;
         } catch (IllegalArgumentException exception) {
             return true;
@@ -35,7 +39,8 @@ public class WalletTest {
 
     private static boolean catchesInvalidPhone() {
         try {
-            new MoMoWallet("Invalid", "1234567890", "1111");
+            MoMoWallet invalidWallet = new MoMoWallet("Invalid", "1234567890", "1111");
+            System.out.println(invalidWallet);
             return false;
         } catch (IllegalArgumentException exception) {
             return true;
