@@ -1,4 +1,6 @@
-// Esther Ewurama Cobbinah | Student ID: 22481183 | Question 4
+// Esther Ewurama Cobbinah 
+// Student ID: 22481183 
+// Question 4
 import java.util.Locale;
 
 public abstract class Notification {
